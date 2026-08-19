@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TaskFlow - Professional To-Do List Web App">
+  <title>TaskFlow | To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="app-card" aria-labelledby="appTitle">
+      <header class="header">
+        <div class="brand">
+          <p class="eyebrow">PRODUCTIVITY</p>
+          <h1 id="appTitle">TaskFlow</h1>
+          <p class="subtitle">Organize your day, one task at a time.</p>
+          <p id="currentDate" class="current-date" aria-label="Current date"></p>
+        </div>
+
+        <div class="pending-card" aria-label="Pending task count">
+          <strong id="pendingCount">0</strong>
+          <span>pending</span>
+        </div>
+      </header>
+
+      <form id="taskForm" class="task-form" novalidate>
+        <label class="sr-only" for="taskInput">Task name</label>
+        <input
+          id="taskInput"
+          type="text"
+          maxlength="120"
+          placeholder="What needs to be done?"
+          autocomplete="off"
+        >
+        <button class="primary-btn" type="submit">Add Task</button>
+      </form>
+      <p id="formError" class="form-error" role="alert" aria-live="assertive"></p>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Task filters">
+          <button class="filter-btn active" type="button" data-filter="all">All</button>
+          <button class="filter-btn" type="button" data-filter="pending">Pending</button>
+          <button class="filter-btn" type="button" data-filter="completed">Completed</button>
+        </div>
+        <button id="clearCompleted" class="text-btn" type="button">Clear Completed</button>
+      </div>
+
+      <section aria-labelledby="taskListTitle">
+        <h2 id="taskListTitle" class="sr-only">Tasks</h2>
+        <ul id="taskList" class="task-list"></ul>
+
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon" aria-hidden="true">✓</div>
+          <h2 id="emptyTitle">No tasks yet</h2>
+          <p id="emptyText">Add your first task above and start getting things done.</p>
+        </div>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <span>Saved automatically in your browser</span>
+      <span aria-hidden="true">•</span>
+      <span>HTML · CSS · JavaScript</span>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
